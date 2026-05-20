@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>簡易 RPG 遊戲 - 角色選擇</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+         <!-- 左側的角色狀態面板 -->
+<div id="stats-panel" style="display: none;">
+    <div id="profile-header">
+        <div id="player-avatar"></div>
+        <div id="player-info">
+            <div id="player-name-display">冒險者</div>
+            <div class="player-lv">LV. 1</div>
+        </div>
+    </div>
+        <div class="stat-item">
+            <span>⚡ 體力</span>
+            <div class="bar-bg"><div id="bar-stamina" class="bar-fill color-stamina"></div></div>
+            <span id="txt-stamina">0</span>
+        </div>
+        <div class="stat-item">
+            <span>🧠 知識</span>
+            <div class="bar-bg"><div id="bar-knowledge" class="bar-fill color-knowledge"></div></div>
+            <span id="txt-knowledge">0</span>
+        </div>
+        <div class="stat-item">
+            <span>💪 體能</span>
+            <div class="bar-bg"><div id="bar-fitness" class="bar-fill color-fitness"></div></div>
+            <span id="txt-fitness">0</span>
+        </div>
+        <div class="stat-item">
+            <span>❤️ 魅力</span>
+            <div class="bar-bg"><div id="bar-romance" class="bar-fill color-romance"></div></div>
+            <span id="txt-romance">0</span>
+        </div>
+        <div class="stat-item">
+            <span>🎮 娛樂</span>
+            <div class="bar-bg"><div id="bar-fun" class="bar-fill color-fun"></div></div>
+            <span id="txt-fun">0</span>
+        </div>
+        <hr>
+        <div class="turn-info">剩餘行動：<span id="remain-count">6</span></div>
+    </div>
+  <!-- 左側的角色狀態面板結束 -->
+
+<div id="minigame-overlay" style="display:none; position:absolute; top:0; left:0; width:800px; height:600px; background:rgba(0,0,0,0.8); z-index:100;">
+        <iframe id="minigame-frame" src="" scrolling="no" onload="this.contentWindow.focus();" style="width:100%; height:100%; border:none;"></iframe>
+    </div>
+
+    <div id="hospital-end" style="display:none; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; background:red; padding:50px; z-index:200;">
+        <h1>體力耗盡！你被送往醫院了...</h1>
+        <button onclick="location.reload()">重新開始</button>
+    </div>
+
+    <canvas id="gameCanvas"></canvas>
+
+        <div id="charSelectUI">
+            <h2>選擇您的冒險者</h2>
+            <div class="char-options">
+                <div class="char-card" onclick="selectCharacter('nerd')">
+                    <div class="char-preview preview-nerd"></div>
+                    <div class="char-name">書呆子</div>
+                </div>
+
+                <div class="char-card" onclick="selectCharacter('athlete')">
+                    <div class="char-preview preview-athlete"></div>
+                    <div class="char-name">運動健將</div>
+                </div>
+
+                <div class="char-card" onclick="selectCharacter('player')">
+                    <div class="char-preview preview-player"></div>
+                    <div class="char-name">玩咖</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="dialogue-system">
+        <div class="teacher-avatar idle"></div>
+            <div class="dialogue-bubble">
+                <div class="teacher-name">老師</div>
+                <div id="dialogue-text">歡迎來到冒險世界！請使用 WASD 進行移動。</div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="main.js"></script>
+</body>
+</html>
